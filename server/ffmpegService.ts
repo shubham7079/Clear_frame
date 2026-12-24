@@ -20,6 +20,7 @@ import {
   planSegments,
 } from '../src/lib/videoMath';
 import { isJobCancelled, registerProcess, resolveInsideJobDir } from './jobStore';
+import { ffmpegSupportsDrawtext, getFfmpegPath, getFfprobePath } from './mediaBinaries';
 import { buildPerPatchFilterArgs, buildPerRegionPatchAssets } from './watermarkEngine';
 
 function runBinary(
@@ -32,7 +33,8 @@ function runBinary(
   }
 ): Promise<{ stdout: string; stderr: string }> {
   return new Promise((resolve, reject) => {
-    const proc = spawn(binary, args, { shell: false });
+    const executable = binary === 'ffmpeg' ? getFfmpegPath() : getFfprobePath();
+    const proc = spawn(executable, args, { shell: false });
     if (options?.jobId) {
       registerProcess(options.jobId, proc);
     }
@@ -604,7 +606,7 @@ export async function processVideoWatermarkRemoval(
 export async function generateSampleWatermarkedVideo(outputPath: string): Promise<void> {
   const fontBold = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';
   const fontMono = '/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf';
-  const hasFont = fs.existsSync(fontBold);
+  const hasFont = fs.existsSync(fontBold) && ffmpegSupportsDrawtext();
 
   const setupChains = [
     `color=c=#1b2430:s=1280x720:d=12:r=24[bg]`,

@@ -4,6 +4,7 @@ import path from 'path';
 import zlib from 'zlib';
 import type { WatermarkRegion } from '../src/lib/types';
 import { clamp } from '../src/lib/videoMath';
+import { getFfmpegPath } from './mediaBinaries';
 
 // ---------- Pure TypeScript PNG Writer (zero native dependencies) ----------
 
@@ -127,7 +128,7 @@ function extractRawRgbFrame(
       'rgb24',
       '-',
     ];
-    const proc = spawn('ffmpeg', args, { shell: false });
+    const proc = spawn(getFfmpegPath(), args, { shell: false });
     const chunks: Buffer[] = [];
     proc.stdout.on('data', (buf: Buffer) => chunks.push(buf));
     proc.on('error', () => resolve(null));
