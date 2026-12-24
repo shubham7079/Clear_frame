@@ -1,0 +1,6 @@
+{
+  "name": "ClearFrame",
+  "description": "AI-powered video watermark remover that supports any video extension and processes long videos efficiently using frame sampling, smart region detection, and segmented FFmpeg rendering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
